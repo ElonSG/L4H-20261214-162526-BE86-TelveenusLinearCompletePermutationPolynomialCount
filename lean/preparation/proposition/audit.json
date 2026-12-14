@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "二与三被排除，五为最小可用素数，满足下界的合数仍被素性筛除。",
+      "clause": "prime-domain",
+      "conclusion": "所取素数与猜想 19 的集合一致，且实数幂以非零正数为底。",
+      "definitions": "Nat.Prime 是自然数素性，3 < p 与原文的 p > 3 同义。",
+      "dependencies": "使用 Nat.Prime、自然数严格序及自然数素数的正性。",
+      "hypotheses": "素性控制模 p 的基域及单位提升。严格下界排除二和三。p 为正，故任一 p^e 均大于零。",
+      "nonvacuity": "五符合两个前提，并是固定否证选取的素数。",
+      "quantifiers": "p 在 ℕ 中全称量化。对每个 p 依次假设 Nat.Prime p 和 3 < p，后续结论在二者同时成立时适用。",
+      "scope_and_credit": "冻结 README 第 7 行和 Target 第 4 行逐字符合。素数域取自 Telveenus 第 6 页猜想 19。https://arxiv.org/pdf/2608.09136v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=0 的等式仍须成立，其乘数 p⁻² 为正。零环的完整计数为零，故这一等式会强制 c=0。e=1 的正计数会强制 c>0。",
+      "clause": "uniform-exponent",
+      "conclusion": "对单个 p 的任意两个指数，等式必须使用同一常数。由于 e=1 时乘数为一，常数如存在便唯一且为整数计数的实数像。",
+      "definitions": "ℕ 含零，实数 c 在等式中充当比例常数。",
+      "dependencies": "利用 Lean 量词的绑定顺序、自然数包含零、非零实底的整数幂。",
+      "hypotheses": "p 已固定且 p > 3。原印刷的 e ≥ 0 对应自然数指数的全域。",
+      "nonvacuity": "固定反例专取 p=5 后，e=1 与 e=2 已构成不相容的正指数实例。",
+      "quantifiers": "∃ c : ℝ 位于固定 p 的两个前提之后和 ∀ e : ℕ 之前。各素数可分别取常数，同一素数的全部自然数指数共用所取常数。",
+      "scope_and_credit": "冻结 README 第 7 行和 Target 第 4 行逐字符合。Telveenus 的比例用语按固定素数展开，其注记 2 也按素数分列常数。https://arxiv.org/pdf/2608.09136v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模一时两种环均只有一个元素，坐标对应仍成立。正指数时环含 p^(2e) 个元素，对于 −3 在模 p 下可开方的情况也沿用同一构造。",
+      "clause": "coefficient-ring",
+      "conclusion": "将 Lean 的坐标对 (w,a) 送到 w+a(i+j+k) 是保加法、乘法和单位元的双射。乘积的两个坐标为 ww′−3aa′ 和 wa′+aw′，与按 t²+3 生成的理想取商后的乘法一致。",
+      "definitions": "QuadraticAlgebra 的两个参数分别给出生成元平方的常数项和一次项，所以关系为 t²=−3。四元数生成元各自平方为 −1，异生成元的交叉项反交换而两两抵消。",
+      "dependencies": "使用四元数乘法规则、首一二次多项式的余式表示和 QuadraticAlgebra 的坐标等价。",
+      "hypotheses": "模数 p^e 为正。四元数坐标取 w 与三个相同的虚部系数 a，因此 w 和 a 由四元数元素唯一确定。",
+      "nonvacuity": "模五有 25 组坐标，模二十五有 625 组坐标。",
+      "quantifiers": "每个合格 p 和每个 e 均用同一构造取 R，坐标 w 与 a 独立遍历模 p^e 的基环。",
+      "scope_and_credit": "冻结 README 第 19 行的对应句和 Target 第 5 行逐字符合。原环与乘法依据 Telveenus 第 2 至 3 页，固定上游用同一 S 定义。https://arxiv.org/pdf/2608.09136v2#page=2 https://arxiv.org/pdf/2608.09136v2#page=3 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Algebra/FiniteRings/TelveenusAffineCountRefutation.lean#L32-L40",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 A=0 时次数条件排除该多项式。零多项式的 natDegree 为零，模一时整个子类型为空。",
+      "clause": "formal-degree-one",
+      "conclusion": "子类型刻画恰为一次的形式多项式。每个系数对对应唯一形式多项式，且由 f(0)=B、f(1)=A+B 可知它们的求值函数也彼此不同。",
+      "definitions": "natDegree = 1 指最高非零系数的指标为一。满足条件的 f 唯一写成 C A * X + C B，A 非零且 B 任取。",
+      "dependencies": "使用 Polynomial.natDegree_eq_one 和形式系数的唯一性。",
+      "hypotheses": "一次性仅对 f 施加。次数判定由形式系数决定，求值性质由同一子类型中的另外两项约束给出。",
+      "nonvacuity": "正指数时 1≠0，f=X 的 natDegree 为一。由于 p > 3，f+X=2X 也给出置换。",
+      "quantifiers": "对固定 p、e，子类型的底层 f 遍历 Polynomial R，次数条件逐个筛选。",
+      "scope_and_credit": "冻结 README 第 5 行与 Target 第 6 至 7 行逐字符合。第 5 页定理 16 采用 AX+B，并按斜率和常数项计数。https://arxiv.org/pdf/2608.09136v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正指数时若 A=−1，第二个求值映射为常值，因而不满足第二项。模一时两个求值条件在单点上成立，次数条件仍排除唯一多项式。",
+      "clause": "complete-evaluation",
+      "conclusion": "两个条件合取正好是原文的完全置换定义。只要一个斜率满足两条单位测试，每种 B 都可用。",
+      "definitions": "f=AX+B 的求值为 x↦Ax+B。f+X 求值为 x↦(A+1)x+B。平移 x↦x+B 是双射，故两项分别等价于 A 和 A+1 的乘法映射为双射。",
+      "dependencies": "使用 Polynomial.eval 的加法公式、平移双射及二次代数的范数单位判据。",
+      "hypotheses": "在这个交换环内，一个乘法映射为双射当且仅当其斜率为单位。双射的满射部分给出一的原像，反向用斜率的逆元。对 A=w+at，其范数为 w²+3a²，对 A+1 则为 (w+1)²+3a²。斜率为单位当且仅当其范数是基环单位。",
+      "nonvacuity": "正指数时 A=1 及 A+1=2 都为单位，故两条置换要求可以同时满足。",
+      "quantifiers": "对于每个参与计数的 f，两条 Function.Bijective 分别覆盖系数环的全部输入和值。",
+      "scope_and_credit": "冻结 README 第 5 行和 Target 第 7 至 8 行逐字符合。双射定义来自 Telveenus 第 3 页，两个单位测试见第 5 页命题 17。https://arxiv.org/pdf/2608.09136v2#page=3 https://arxiv.org/pdf/2608.09136v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=0 时环平凡，次数谓词使子类型为空，正指数情形所用的斜率乘常数双射以非平凡性为前提。",
+      "clause": "count-all-constants",
+      "conclusion": "对每个正指数，完整计数等于合格斜率数乘 p^(2e)。正文所问的多项式计数与注记程序的斜率计数由这一因子相联。",
+      "definitions": "在正指数的非平凡环上，合格斜率与所有常数项的笛卡尔积和所计子类型双射。存在性由次数恰为一与两个单位条件给出。唯一性由系数或在零和一处的两个求值给出。",
+      "dependencies": "使用有限基数的乘积公式、QuadraticAlgebra 的坐标基数及固定上游的 affineEquiv 和 fullCount_eq_product。",
+      "hypotheses": "R 有 p^(2e) 个元素。次数固定给出至多 |R|² 个候选，故所计子类型有限，Nat.card 取实际有限基数。",
+      "nonvacuity": "模五的 23 个合格斜率与 25 个常数项给出 575 个多项式。模二十五的 575 个斜率与 625 个常数项给出 359375 个多项式。",
+      "quantifiers": "每个 p、e 固定后，Nat.card 计入满足三项谓词的全部形式多项式。对每个合格斜率，常数项遍历 R。",
+      "scope_and_credit": "冻结 README 第 5 行末句与 Target 第 6 至 9 行逐字符合。自由常数项见 Telveenus 定理 16，斜率枚举见 Programme-2，完整计数的形式化归 Trureturing。https://arxiv.org/pdf/2608.09136v2#page=5 https://arxiv.org/pdf/2608.09136v2#page=9 https://arxiv.org/pdf/2608.09136v2#page=10 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Algebra/FiniteRings/TelveenusAffineCountRefutation.lean#L94-L129",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=0、1、2 的指数分别是 −2、0、2。选择两个正指数的反例仍否证把原题指数范围缩到正整数后的完整计数命题。",
+      "clause": "proportionality",
+      "conclusion": "形式等式正是 N(p,e)=cₚ p^(2e−2)。取 p=5 和 e=1，575=c₅。取 e=2，则猜想给出 N(5,2)=575×25=14375，实际计数为 359375，从而否证相同的全称命题。",
+      "definitions": "Nat.card 的值强制转换到 ℝ，底数 p 也转换到 ℝ。(e : ℤ) 使整个 2e−2 在整数中计算，因而保留 e=0 的负指数。",
+      "dependencies": "用整数指数幂、自然数基数的实数嵌入，以及固定 Lean 中 fullCount_five_one、fullCount_five_two 与 result。",
+      "hypotheses": "p>3 使底数为正，p 的任意整数次幂为正实数。这里的比例因子是乘法中的实数标量。",
+      "nonvacuity": "模五时 −3 的像 2 在五元域中无平方根，二次扩张是 25 元域，除 0 和 −1 外的 23 个斜率均合格。模二十五每个斜率有 25 个提升，两个范数的单位性只取决于模五值。这样两次计数均为正，且完整计数增长因子为 625。",
+      "quantifiers": "等式在所取 p、c 下对每个 e 断言，同一 c 同时用于所有等式。",
+      "scope_and_credit": "冻结 README 第 10 行和 Target 第 9 行逐字符合。增幅猜想由 Telveenus 提出，固定的正指数反例由 Trureturing 给出。https://arxiv.org/pdf/2608.09136v2#page=6 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Algebra/FiniteRings/TelveenusAffineCountRefutation.lean#L163-L198",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b52a5122f85a55834435bcaebf56004cb59f8e61ea97adbf970e69e1c0ca629",
+  "repository": "lean4human/L4H-20261214-162526-BE86-TelveenusLinearCompletePermutationPolynomialCount",
+  "reviewer_operation": "site-review-LG9LSifgqBQcBxzV9b9q727acZ-L4FrOCEPTtU4JXB8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-162526-BE86-TelveenusLinearCompletePermutationPolynomialCount 的管理登记和审核坐标均为修订 1，冻结提交为 1bff50a3457d4858e56a343b2160e6f6389960d2。README 第 1、5 至 11、15、19 行匹配业务原稿与管理登记的英文题名、题面、来源和假设。登记的双语正文、署名、引用及先前贡献与业务请求相符，登记另有学科元数据。Target.lean 与业务请求及管理登记解码得到的 Lean 正文逐字节相同，含末尾换行。Target 的 SHA-256 为 d97cc5f380335dde73aef6c91acee869abfe3757dc7c1c7d4761ef46c393aa46，与审核坐标相符。\n\n原 PDF 首页署名 A. Telveenus，标注 arXiv:2608.09136v2 及 2026 年 8 月 11 日。PDF 的 SHA-256 与来源记录相符，重新提取的全文与所给文本逐字节相同。印刷页和 PDF 第 6 页均写道 “Conjecture 19. If n = p^e for a prime p > 3 and e ≥ 0, then the number of linear complete permutation polynomials over T-quaternion ring S_{Z_n} is proportional to p^{2e−2}.” 上下标以线性记法转录。第 3 页第 2 节给出环的坐标与范数单位条件，第 3 节给出完全置换的两个双射。第 5 页定理 16 明计所有自由常数项，命题 17 的证明指出完全置换还要求 A+1 为单位。冻结题面将比例表述展开为每个 p 的一个系数，覆盖原印刷不等式所含的 e=0。实常数在 e=1 时必等于一个整数计数。https://arxiv.org/pdf/2608.09136v2#page=1 https://arxiv.org/pdf/2608.09136v2#page=3 https://arxiv.org/pdf/2608.09136v2#page=5 https://arxiv.org/pdf/2608.09136v2#page=6\n\n第 6 页注记 2 的常数表给出 p=5 时的 23，并指向第 9 至 10 页 Programme-2。该程序以 w 和 a 为两个坐标，只累计两条范数都可逆的斜率，无常数项循环。相邻的命题 18 也按斜率坐标计数，而同页命题 20 对二次计数显式恢复自由常数项。注记和程序支持将作者的比例观察理解为正指数时的归一化斜率数。冻结题面采用猜想 19 正文中完整多项式计数的含义，与第 5 页定理 16 的计数约定一致。对每个正指数，两个范数是否为单位均由各自模 p 的值决定，每个合格模 p 斜率有 p^(2e−2) 个提升。故若记模 p 合格斜率数为 sₚ，斜率计数为 sₚ p^(2e−2)，完整计数还要乘 p^(2e)，得到 sₚ p^(4e−2)。同文第 3 页猜想 9 涉及一个单位条件的群阶，第 8 页的开放问题涉及三次计数，均与此题的对象和量词独立。https://arxiv.org/pdf/2608.09136v2#page=3 https://arxiv.org/pdf/2608.09136v2#page=5 https://arxiv.org/pdf/2608.09136v2#page=6 https://arxiv.org/pdf/2608.09136v2#page=8 https://arxiv.org/pdf/2608.09136v2#page=9 https://arxiv.org/pdf/2608.09136v2#page=10\n\n登记将原猜想署名 A. Telveenus，将所给形式化否证署名 Trureturing，两项分别由论文首页与猜想位置、固定 Lean 声明与 Blueprint 支持。四件上游快照、业务发布请求和配套 Solution.lean 的 SHA-256 均与所给坐标相符，上游题目档案的 Git blob 摘要及冻结记录的 statement_id 同样相符。Blueprint 记载 refuted 与 std3。固定 Lean 的 claim 展开 S、LinearComplete 与 fullCount 即得 Target 的同一命题。Solution.lean 固定上游提交 7e94c1b764497fbb3e81c46e24a443c21e95362b，用 change 将待证命题对齐到 ¬claim，再应用 result。独立按两条范数的最大公因数条件计算，模五的 23 个斜率各配 25 个常数，得到 575 个多项式。模二十五的 575 个斜率各配 625 个常数，得到 359375 个多项式。上游证明取 p=5 及 e=1、2，前者强制 c=575，后者的比例式给出 14375，与实数化的真实计数矛盾。实施件在此按固定文本与证明逻辑作静态审核。本审查的 approve 肯定来源和目标的对应。https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Algebra/FiniteRings/TelveenusAffineCountRefutation.lean#L34-L53 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Algebra/FiniteRings/TelveenusAffineCountRefutation.lean#L155-L198 https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/Blueprint/D5/S3/Algebra/FiniteRings/TelveenusAffineCountRefutation.md#L21-L27\n\n请求格式对照所给 Ateş 证据，其中记录了 Daugherty 猜想六点二采用同一字段结构并获 HTTP 200、状态 submitted。此件采用该样例所记载的入站请求格式，使用五个顶层字段，符合固定来源审核 JSON schema 和 OpenAPI ProblemReviewInput。reading 的中英文各含三项纯文字。逐字摘录分别取自冻结 README 和 Target，audit 的各项论证与提案条款一一对应。",
+  "source_digest": "42eb8a423ca6746e7aa4fa0a785153c82b77bb872e1a2700a3adb9c8084ab6cd",
+  "target_id": "proposition"
+}
