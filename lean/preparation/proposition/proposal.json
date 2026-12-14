@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $p>3$",
+      "id": "prime-domain",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → 3 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a real constant $c_p$ depending only on $p$ such that for every nonnegative integer $e$,",
+      "id": "uniform-exponent",
+      "lean_fragment": "∃ c : ℝ, ∀ e : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $n=p^e$. The T-quaternion ring over $\\mathbb Z/n\\mathbb Z$ consists of the elements $w+a(i+j+k)$ with $w,a\\in\\mathbb Z/n\\mathbb Z$, where $i,j,k$ are the quaternion generators. In the basis $1,t$ with $t=i+j+k$ and $t^2=-3$, this is the ring $R_{p,e}=(\\mathbb Z/n\\mathbb Z)[t]/(t^2+3)$.",
+      "id": "coefficient-ring",
+      "lean_fragment": "    let R := QuadraticAlgebra (ZMod (p ^ e)) (-3) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of formal polynomials $f(X)=AX+B$ of degree exactly one in $R_{p,e}[X]$",
+      "id": "formal-degree-one",
+      "lean_fragment": "    let polynomials := {f : Polynomial R //\n      f.natDegree = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "evaluation of both $f(X)$ and $f(X)+X$ is a bijection from $R_{p,e}$ to itself.",
+      "id": "complete-evaluation",
+      "lean_fragment": "Function.Bijective (fun x => f.eval x) ∧\n        Function.Bijective (fun x => (f + Polynomial.X).eval x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each such polynomial, allowing every constant term $B\\in R_{p,e}$.",
+      "id": "count-all-constants",
+      "lean_fragment": "    let polynomials := {f : Polynomial R //\n      f.natDegree = 1 ∧ Function.Bijective (fun x => f.eval x) ∧\n        Function.Bijective (fun x => (f + Polynomial.X).eval x)}\n    (Nat.card polynomials : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(p,e)=c_p\\,p^{2e-2}\\,?",
+      "id": "proportionality",
+      "lean_fragment": "    (Nat.card polynomials : ℝ) = c * (p : ℝ) ^ (2 * (e : ℤ) - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1bff50a3457d4858e56a343b2160e6f6389960d2",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition expresses the conjecture as a statement about degree-one formal polynomials. It requires both evaluation maps to be bijections, counts every admissible polynomial with its constant term, and uses one proportionality constant per prime for all nonnegative exponents.",
+      "credit": "A. Telveenus posed Conjecture Nineteen and reported computations of admissible slopes in Remark Two. Trureturing supplied the formal refutation of the full polynomial count using moduli five and twenty-five.",
+      "motivation": "Increasing the exponent in the modulus changes both the number of slopes that give complete permutations and the number of possible constant terms. The conjecture asks how the total number of linear complete permutation polynomials grows.",
+      "statement": "Let $N(p,e)$ be the number of formal polynomials $f(X)=AX+B$ of degree exactly one in $R_{p,e}[X]$ such that evaluation of both $f(X)$ and $f(X)+X$ is a bijection from $R_{p,e}$ to itself. Count each such polynomial, allowing every constant term $B\\in R_{p,e}$.\n\nFor every prime $p>3$, does there exist a real constant $c_p$ depending only on $p$ such that for every nonnegative integer $e$,\n\n$$\nN(p,e)=c_p\\,p^{2e-2}\\,?\n$$",
+      "title": "Telveenus’s proportionality conjecture for linear complete permutation polynomial counts"
+    },
+    "zh": {
+      "contribution": "登记命题用恰为一次的形式多项式表述猜想，要求两个求值映射均为双射，逐一计入每个合格多项式及其常数项，并为每个素数在全部非负指数上使用同一个比例常数。",
+      "credit": "A. Telveenus 提出猜想十九，并在注记二报告合格斜率的计算结果。Trureturing 比较模五和模二十五的完整多项式计数，给出形式化否证。",
+      "motivation": "提高模数的素数幂指数，会改变能给出完全置换的斜率数和可选常数项数。猜想询问一次完全置换多项式的总数如何随指数增长。",
+      "statement": "记 $N(p,e)$ 为 $R_{p,e}[X]$ 中满足下列条件的恰为一次的形式多项式 $f(X)=AX+B$ 的个数。$f(X)$ 与 $f(X)+X$ 的求值映射均为 $R_{p,e}$ 到自身的双射。常数项 $B$ 可取 $R_{p,e}$ 中任意元素，每个符合条件的多项式单独计数。\n\n对每个素数 $p>3$，是否存在仅依赖于 $p$ 的实常数 $c_p$，使得对每个非负整数 $e$ 都有\n\n$$\nN(p,e)=c_p\\,p^{2e-2}\\,?\n$$",
+      "title": "Telveenus 关于一次完全置换多项式计数的比例猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-162526-BE86-TelveenusLinearCompletePermutationPolynomialCount",
+  "review_scope": {
+    "boundary_cases": "e=0 时模数为一，系数环为零环，唯一的多项式为零且 natDegree 为零，故计数为零，实数幂为 p⁻²。e=1 时乘数为一，c 被固定为 N(p,1)。p=5 是最小纳入的素数，二和三由严格下界排除。",
+    "correspondence": {
+      "conclusion": "对所定 p 的每个 e，满足条件的有限多项式子类型的基数嵌入实数后，等于同一 c 乘以 p 的整数幂 2e−2。p 为正数，整数幂在指数为负时取倒数。",
+      "correspondence": "一次多项式由非零首项系数 A 及常数项 B 唯一确定。非平凡环上，两个双射等价于 A 与 A+1 为单位，且对 B 的所有选取同时成立。因此每个合格斜率在正指数时贡献 p^(2e) 个多项式。注记 2 援引的 Programme-2 枚举斜率坐标，其结果用于说明注记的比例观察。冻结 Target 计数猜想正文所称的多项式。https://arxiv.org/pdf/2608.09136v2#page=5 https://arxiv.org/pdf/2608.09136v2#page=6 https://arxiv.org/pdf/2608.09136v2#page=9 https://arxiv.org/pdf/2608.09136v2#page=10",
+      "definitions": "第 2 节的 T 型四元数环由 w+a(i+j+k) 组成。令 t=i+j+k，则交叉项两两抵消并给出 t²=−3，所以用同样的两个坐标表示为 QuadraticAlgebra (ZMod (p ^ e)) (-3) 0。第 3 节以 f 与 f+X 的求值双射定义完全置换。https://arxiv.org/pdf/2608.09136v2#page=3",
+      "hypotheses": "p 在自然数中全称量化，须为大于三的素数。每个这样的 p 选择一个实常数 c，然后遍历全部自然数指数 e。参与计数的对象须为形式多项式，次数恰为一，且满足两个求值双射。适用的每一常数项均参与计数。https://arxiv.org/pdf/2608.09136v2#page=5 https://arxiv.org/pdf/2608.09136v2#page=6",
+      "reviewer": "site-review-LG9LSifgqBQcBxzV9b9q727acZ-L4FrOCEPTtU4JXB8",
+      "scope": "审核固定题面的来源保真度、量词、计数对象和归功，以及固定实施件与否定命题的静态对应。论文的单位群计数猜想及三次多项式独立问题位于第 3 页和第 8 页。https://arxiv.org/pdf/2608.09136v2#page=3 https://arxiv.org/pdf/2608.09136v2#page=8",
+      "source_statement": "A. Telveenus，《Permutation Polynomials over Zn and T-quaternion Rings》，arXiv:2608.09136v2，2026 年 8 月 11 日。第 4 节猜想 19 位于印刷页及 PDF 第 6 页，对素数 p > 3 和 e ≥ 0 提问完整一次完全置换多项式数是否与 p^(2e−2) 成比例。冻结 README 第 5 至 11 行展开该问题，第 15 行标注出处。https://arxiv.org/pdf/2608.09136v2#page=6"
+    },
+    "dependencies": "Target 导入 Mathlib，用 ZMod、QuadraticAlgebra、Polynomial.natDegree、Polynomial.eval、Function.Bijective、Nat.card 以及实数的整数指数幂。固定 Solution.lean 导入 Trureturing 提交 7e94c1b764497fbb3e81c46e24a443c21e95362b 的 TelveenusAffineCountRefutation，展开其 claim 后引用 result。https://github.com/the-omega-institute/trureturing/blob/7e94c1b764497fbb3e81c46e24a443c21e95362b/D5/S3/Algebra/FiniteRings/TelveenusAffineCountRefutation.lean#L189-L198",
+    "domains": "p 与 e 取自然数，p 取素数且 p > 3，e 从零起。系数环的基环是模 p^e 的整数环。多项式的两个求值函数均以该同一系数环为定义域和值域。比例等式在实数中表达。",
+    "nonvacuity": "对每个合格素数和每个正指数，首项系数取一，则 f 与 f+X 的斜率一和二均为单位，任意常数项均给出例子。p=5 时 e=1 和 e=2 的完整计数分别为 575 和 359375。",
+    "preparer": "site-publication-1bff50a3457d4858e56a343b2160e6f6389960d2",
+    "reviewer": "site-review-LG9LSifgqBQcBxzV9b9q727acZ-L4FrOCEPTtU4JXB8",
+    "source_sha256": "42eb8a423ca6746e7aa4fa0a785153c82b77bb872e1a2700a3adb9c8084ab6cd",
+    "target_digest": "d97cc5f380335dde73aef6c91acee869abfe3757dc7c1c7d4761ef46c393aa46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Telveenus"
+    ],
+    "locator": "Version two, Section Four, Conjecture Nineteen on page six.",
+    "path": "README.md",
+    "prior_credit": "A. Telveenus posed the conjecture. Trureturing formally refuted the full polynomial count using the prime five at exponents one and two.",
+    "revision": "1bff50a3457d4858e56a343b2160e6f6389960d2",
+    "sha256": "42eb8a423ca6746e7aa4fa0a785153c82b77bb872e1a2700a3adb9c8084ab6cd"
+  },
+  "source_digest": "42eb8a423ca6746e7aa4fa0a785153c82b77bb872e1a2700a3adb9c8084ab6cd",
+  "sources": {
+    "README.md": {
+      "sha256": "42eb8a423ca6746e7aa4fa0a785153c82b77bb872e1a2700a3adb9c8084ab6cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p → 3 < p → ∃ c : ℝ, ∀ e : ℕ,\n    let R := QuadraticAlgebra (ZMod (p ^ e)) (-3) 0\n    let polynomials := {f : Polynomial R //\n      f.natDegree = 1 ∧ Function.Bijective (fun x => f.eval x) ∧\n        Function.Bijective (fun x => (f + Polynomial.X).eval x)}\n    (Nat.card polynomials : ℝ) = c * (p : ℝ) ^ (2 * (e : ℤ) - 2)\n",
+    "state": "preparing",
+    "target_digest": "d97cc5f380335dde73aef6c91acee869abfe3757dc7c1c7d4761ef46c393aa46"
+  },
+  "target_id": "proposition"
+}
