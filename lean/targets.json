@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-162526-BE86-TelveenusLinearCompletePermutationPolynomialCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d97cc5f380335dde73aef6c91acee869abfe3757dc7c1c7d4761ef46c393aa46",
+      "source": {
+        "revision": "1bff50a3457d4858e56a343b2160e6f6389960d2",
+        "path": "README.md",
+        "sha256": "42eb8a423ca6746e7aa4fa0a785153c82b77bb872e1a2700a3adb9c8084ab6cd",
+        "authors": [
+          "A. Telveenus"
+        ],
+        "locator": "Version two, Section Four, Conjecture Nineteen on page six.",
+        "prior_credit": "A. Telveenus posed the conjecture. Trureturing formally refuted the full polynomial count using the prime five at exponents one and two."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $N(p,e)$ be the number of formal polynomials $f(X)=AX+B$ of degree exactly one in $R_{p,e}[X]$ such that evaluation of both $f(X)$ and $f(X)+X$ is a bijection from $R_{p,e}$ to itself. Count each such polynomial, allowing every constant term $B\\in R_{p,e}$.\n\nFor every prime $p>3$, does there exist a real constant $c_p$ depending only on $p$ such that for every nonnegative integer $e$,\n\n$$\nN(p,e)=c_p\\,p^{2e-2}\\,?\n$$",
+          "title": "Telveenus’s proportionality conjecture for linear complete permutation polynomial counts",
+          "value": "The conjecture asks how the number of degree-one complete permutation polynomials over a T-quaternion ring changes as the exponent of the modulus increases. Each admissible leading coefficient contributes one polynomial for every choice of constant term."
+        },
+        "zh": {
+          "statement": "记 $N(p,e)$ 为 $R_{p,e}[X]$ 中满足下列条件的恰为一次的形式多项式 $f(X)=AX+B$ 的个数。$f(X)$ 与 $f(X)+X$ 的求值映射均为 $R_{p,e}$ 到自身的双射。常数项 $B$ 可取 $R_{p,e}$ 中任意元素，每个符合条件的多项式单独计数。\n\n对每个素数 $p>3$，是否存在仅依赖于 $p$ 的实常数 $c_p$，使得对每个非负整数 $e$ 都有\n\n$$\nN(p,e)=c_p\\,p^{2e-2}\\,?\n$$",
+          "title": "Telveenus 关于一次完全置换多项式计数的比例猜想",
+          "value": "这项猜想考察模数的素数幂指数增加时，T 型四元数环上的一次完全置换多项式总数如何变化。每个符合条件的首项系数与每个常数项各确定一个多项式。"
+        }
+      }
+    }
+  }
 }
